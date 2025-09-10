@@ -1,0 +1,35 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Chewy&family=Lobster&display=swap');
+
+body {
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  color: #6B4226;
+  font-family: "Nunito", sans-serif;
+  font-optical-sizing: auto;
+  font-style: normal;
+}
+
+
+.brown-10 {
+  background-color: #FEF6F0; 
+}
+
+.font-lobster {
+  font-family: "Lobster", cursive;
+}
+
+@layer utilities {
+  .underline-from-center {
+    @apply relative cursor-pointer;
+  }
+
+  .underline-from-center::after {
+    content: '';
+    @apply absolute bottom-0 left-1/2 h-[2px] w-0 bg-current transition-all duration-300;
+  }
+
+  .underline-from-center:hover::after {
+    @apply left-0 w-full;
+  }
+}
